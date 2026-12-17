@@ -1,0 +1,45 @@
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "DropkickButton"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(0, 130, 0, 55)
+button.Position = UDim2.new(0.5, -65, 0.7, 0)
+button.BackgroundColor3 = Color3.fromRGB(255, 210, 0)
+button.Text = "Dropkick"
+button.TextColor3 = Color3.fromRGB(0, 0, 0)
+button.TextScaled = true
+button.Active = true
+button.Draggable = true
+button.Parent = gui
+
+local animation = Instance.new("Animation")
+animation.AnimationId = "rbxassetid://PUT_ANIMATION_ID_HERE"
+
+local busy = false
+
+button.MouseButton1Click:Connect(function()
+    if busy then return end
+    busy = true
+
+    local character = player.Character
+    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+    local animator = humanoid and humanoid:FindFirstChildOfClass("Animator")
+
+    if animator then
+        local track = animator:LoadAnimation(animation)
+        track.Priority = Enum.AnimationPriority.Action
+        track.Looped = false
+        track:Play()
+
+        track.Stopped:Wait()
+        track:Destroy()
+    end
+
+    busy = false
+end)
